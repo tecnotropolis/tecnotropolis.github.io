@@ -1,5 +1,5 @@
 // TECNOTROPOLIS Venezuela — Offline-First Service Worker (iOS / iPadOS / macOS / Android / PC)
-const CACHE_NAME = "tecnotropolis-20261209-195433";
+const CACHE_NAME = "tecnotropolis-20261209-195628";
 const SHELL_ASSETS = ["./", "./index.html", "./app-movil.html", "./manifest.webmanifest", "./apple-touch-icon.png", "./assets/icon-192.png"];
 
 self.addEventListener("install", event => {

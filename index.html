@@ -3157,6 +3157,7 @@
     box-shadow: none !important; padding: 4px 2px 10px !important; margin-bottom: 10px !important;
     border-bottom: 1px solid rgba(15,23,42,0.07) !important; border-radius: 0 !important;
   }
+  .pbi-page-head::before, .pbi-page-head::after { display: none !important; }
   [data-theme="dark"] .pbi-page-head { border-bottom-color: rgba(255,255,255,0.08) !important; }
   .pbi-page-title {
     font-size: 19px !important; font-weight: 800 !important; letter-spacing: -0.025em !important;
@@ -3210,6 +3211,7 @@
   .v27-kpi-badge {
     font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
     background: rgba(15,23,42,0.05); color: #334155; font-variant-numeric: tabular-nums;
+    white-space: nowrap; flex-shrink: 0;
   }
   .v27-kpi-badge.ok { background: rgba(16,185,129,0.11); color: #047857; }
   .v27-kpi-badge.rose { background: rgba(200,13,89,0.09); color: #BE123C; }
@@ -5355,7 +5357,7 @@ function setTheme(theme, silent) {
   try { localStorage.setItem("tecnotropolis_theme", t); } catch(e) {}
   if (!silent) SFX.theme(t);
   selectMethodStage(ACTIVE_METHOD_STAGE, true);
-  if (CURRENT_USER) { renderMap(); renderDashboardView(); }
+  if (CURRENT_USER) { renderMap(); renderExecAnalyticsStrip(); renderDashboardView(); }
 }
 (function(){
   try {
@@ -7985,15 +7987,18 @@ function renderExecAnalyticsStrip() {
   let slices = [], centerVal = "", centerLbl = "";
   if (V27_DONUT_MODE === "portafolio") {
     const counts = {};
-    stores.forEach(s => Object.entries(s.marcas || {}).forEach(([k, v]) => { counts[k] = (counts[k] || 0) + Number(v || 0); }));
+    stores.forEach(s => Object.entries(s.marcas || {}).forEach(([k, v]) => {
+      const uk = String(k || "").toUpperCase();
+      counts[uk] = (counts[uk] || 0) + Number(v || 0);
+    }));
     const portMeta = [
-      { label: "TECNO", color: "#C80D59" }, { label: "Motorola", color: "#2563EB" },
-      { label: "Samsung", color: "#0F172A" }, { label: "BLU", color: "#10B981" }, { label: "TCL", color: "#F59E0B" }
+      { key: "TECNO", label: "TECNO", color: "#C80D59" }, { key: "MOTOROLA", label: "Motorola", color: "#2563EB" },
+      { key: "SAMSUNG", label: "Samsung", color: isDark ? "#38BDF8" : "#0F172A" }, { key: "BLU", label: "BLU", color: "#10B981" }, { key: "TCL", label: "TCL", color: "#F59E0B" }
     ];
-    const portSum = portMeta.reduce((s, m) => s + (counts[m.label] || 0), 0);
+    const portSum = portMeta.reduce((s, m) => s + (counts[m.key] || 0), 0);
     const allSum = Math.max(1, Object.values(counts).reduce((s, v) => s + v, 0));
     const compSum = Math.max(0, allSum - portSum);
-    slices = portMeta.map(m => ({ label: m.label, val: counts[m.label] || 0, sub: `${Math.round((counts[m.label]||0)*100/allSum)}%`, color: m.color, fn: `toggleBrandFilter('${m.label}')` }));
+    slices = portMeta.map(m => ({ label: m.label, val: counts[m.key] || 0, sub: `${Math.round((counts[m.key]||0)*100/allSum)}%`, color: m.color, fn: `toggleBrandFilter('${m.key}')` }));
     slices.push({ label: "Competencia", val: compSum, sub: `${Math.round(compSum*100/allSum)}%`, color: isDark ? "#334155" : "#CBD5E1", fn: "switchView('audit')" });
     centerVal = `${Math.round(portSum * 100 / allSum)}%`;
     centerLbl = "Portafolio";
