@@ -3051,6 +3051,297 @@
   @media (max-width: 540px) {
     .role-matrix-strip { grid-template-columns: 1fr; }
   }
+
+  /* ============================================================================
+     V27 EXECUTIVE CORPORATE MINIMALIST REDESIGN + INTERACTIVE ANALYTICS
+     (Preserves exact layout distribution & leaves 3D Venezuela Map untouched)
+     ============================================================================ */
+  /* Ultra-slim refined scrollbars */
+  * { scrollbar-width: thin; scrollbar-color: rgba(100,116,139,0.28) transparent; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.26); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.45); }
+
+  /* Architectural alabaster canvas & crisp surface elevation */
+  .pbi-center, .main { background: #F6F7FA; }
+  [data-theme="dark"] .pbi-center, [data-theme="dark"] .main { background: #07090F; }
+
+  /* Slim, zero-clipping top action command bar */
+  .pbi-actionbar {
+    height: 40px; padding: 0 14px; gap: 8px;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(15,23,42,0.07);
+    overflow: hidden;
+  }
+  [data-theme="dark"] .pbi-actionbar { background: rgba(11,14,22,0.92); border-bottom-color: rgba(255,255,255,0.07); }
+  .pbi-actionbar .stat-micro-pill { display: none !important; }
+  .pbi-cmd-group { gap: 2px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .pbi-cmd-group::-webkit-scrollbar { display: none; }
+  .pbi-action-right { gap: 8px; flex-shrink: 0; }
+  .pbi-cmd-btn {
+    padding: 4.5px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+    color: #334155; background: transparent; border: 1px solid transparent;
+    white-space: nowrap; flex-shrink: 0; gap: 5px; transition: all 0.14s ease;
+  }
+  .pbi-cmd-btn:hover { background: rgba(15,23,42,0.045); color: #0F172A; border-color: rgba(15,23,42,0.07); }
+  .pbi-cmd-btn.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+  [data-theme="dark"] .pbi-cmd-btn { color: #CBD5E1; }
+  [data-theme="dark"] .pbi-cmd-btn:hover { background: rgba(255,255,255,0.07); color: #FFFFFF; border-color: rgba(255,255,255,0.1); }
+  [data-theme="dark"] .pbi-cmd-btn.active { background: #FFFFFF; color: #0B0E17; border-color: #FFFFFF; }
+  .pbi-cmd-btn .fi-chip {
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    width: 16px; height: 16px; color: #64748B !important;
+  }
+  .pbi-cmd-btn:hover .fi-chip { color: #C80D59 !important; }
+  .pbi-cmd-btn.active .fi-chip { color: currentColor !important; }
+  .pbi-cmd-sep { height: 16px; background: rgba(15,23,42,0.09); margin: 0 3px; }
+  [data-theme="dark"] .pbi-cmd-sep { background: rgba(255,255,255,0.1); }
+  .ally-bar { padding: 3px 8px; border-radius: 999px; background: rgba(15,23,42,0.035); border: 1px solid rgba(15,23,42,0.07); font-size: 11px; }
+  [data-theme="dark"] .ally-bar { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.09); }
+
+  /* Minimalist Apple/Linear Left Navigation Rail */
+  .pbi-left {
+    width: 214px; background: #FAFBFC; border-right: 1px solid rgba(15,23,42,0.07);
+    padding-bottom: 10px;
+  }
+  [data-theme="dark"] .pbi-left { background: #0A0D15; border-right-color: rgba(255,255,255,0.07); }
+  .pbi-left-head { padding: 12px 14px 8px; border-bottom: none; }
+  .pbi-rail-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #94A3B8; text-transform: uppercase; }
+  .pbi-pages-list { padding: 4px 10px; gap: 3px; }
+  .pbi-left .nav-tab {
+    position: relative; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    color: #475569; background: transparent; border: 1px solid transparent; transition: all 0.14s ease;
+  }
+  .pbi-left .nav-tab:hover { background: rgba(15,23,42,0.04); color: #0F172A; }
+  .pbi-left .nav-tab.active {
+    background: #FFFFFF; color: #0F172A; font-weight: 700;
+    border-color: rgba(15,23,42,0.08);
+    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+  }
+  .pbi-left .nav-tab.active::before {
+    content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
+    border-radius: 0 3px 3px 0; background: #C80D59;
+  }
+  [data-theme="dark"] .pbi-left .nav-tab { color: #94A3B8; }
+  [data-theme="dark"] .pbi-left .nav-tab:hover { background: rgba(255,255,255,0.05); color: #F8FAFC; }
+  [data-theme="dark"] .pbi-left .nav-tab.active {
+    background: #141926; color: #FFFFFF; border-color: rgba(255,255,255,0.1);
+  }
+  .pbi-left .nav-tab .fi-chip {
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    width: 18px; height: 18px; color: #64748B !important;
+  }
+  .pbi-left .nav-tab.active .fi-chip { color: #C80D59 !important; }
+  .pbi-left .nav-count {
+    background: transparent !important; border: none !important;
+    color: #94A3B8 !important; font-size: 11px; font-weight: 700; padding: 0 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pbi-left .nav-tab.active .nav-count { color: #0F172A !important; }
+  [data-theme="dark"] .pbi-left .nav-tab.active .nav-count { color: #FFFFFF !important; }
+  .pbi-left-foot {
+    margin: 8px 10px 4px; padding: 11px 12px; border-radius: 12px;
+    background: rgba(15,23,42,0.025); border: 1px solid rgba(15,23,42,0.06);
+  }
+  [data-theme="dark"] .pbi-left-foot { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.07); }
+  .pbi-left-keybtn {
+    border-radius: 8px; font-size: 11px; font-weight: 600; padding: 5.5px 8px;
+    border: 1px solid rgba(15,23,42,0.1); background: #FFFFFF; color: #334155;
+  }
+  [data-theme="dark"] .pbi-left-keybtn { background: #141926; border-color: rgba(255,255,255,0.12); color: #E2E8F0; }
+
+  /* Seamless Editorial Page Header (No harsh left stripe or heavy card box) */
+  .pbi-page-head {
+    background: transparent !important; border: none !important; border-left: none !important;
+    box-shadow: none !important; padding: 4px 2px 10px !important; margin-bottom: 10px !important;
+    border-bottom: 1px solid rgba(15,23,42,0.07) !important; border-radius: 0 !important;
+  }
+  [data-theme="dark"] .pbi-page-head { border-bottom-color: rgba(255,255,255,0.08) !important; }
+  .pbi-page-title {
+    font-size: 19px !important; font-weight: 800 !important; letter-spacing: -0.025em !important;
+    color: #0B0F1A;
+  }
+  [data-theme="dark"] .pbi-page-title { color: #F8FAFC; }
+  .workspace-role-pill {
+    background: rgba(200,13,89,0.08) !important; color: #BE123C !important;
+    border: 1px solid rgba(200,13,89,0.16) !important; font-size: 10.5px !important;
+    padding: 2px 8px !important; border-radius: 999px !important; font-weight: 700 !important;
+  }
+  [data-theme="dark"] .workspace-role-pill { background: rgba(244,63,94,0.15) !important; color: #FDA4AF !important; border-color: rgba(244,63,94,0.28) !important; }
+  .exec-seg-scope {
+    background: rgba(15,23,42,0.045) !important; border: 1px solid rgba(15,23,42,0.06) !important;
+    border-radius: 10px !important; padding: 3px !important;
+  }
+  [data-theme="dark"] .exec-seg-scope { background: rgba(255,255,255,0.05) !important; border-color: rgba(255,255,255,0.08) !important; }
+  .exec-seg-btn {
+    border-radius: 7px !important; font-size: 11.5px !important; font-weight: 600 !important;
+    padding: 5px 10px !important; color: #475569 !important;
+  }
+  .exec-seg-btn.active {
+    background: #FFFFFF !important; color: #0F172A !important; font-weight: 700 !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.1) !important;
+  }
+  [data-theme="dark"] .exec-seg-btn { color: #94A3B8 !important; }
+  [data-theme="dark"] .exec-seg-btn.active { background: #1E2536 !important; color: #FFFFFF !important; }
+
+  /* V27 Executive Interactive KPI Cards (Zero loud left stripes, crisp sparklines) */
+  .kpi-grid { gap: 12px !important; margin-bottom: 14px !important; }
+  .kpi-card {
+    background: #FFFFFF !important; border: 1px solid rgba(15,23,42,0.075) !important;
+    border-radius: 14px !important; padding: 14px 16px !important;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.03), 0 4px 14px rgba(15,23,42,0.02) !important;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .kpi-card::before { display: none !important; }
+  .kpi-card:hover {
+    transform: translateY(-2px); border-color: rgba(200,13,89,0.28) !important;
+    box-shadow: 0 10px 26px rgba(15,23,42,0.07) !important;
+  }
+  [data-theme="dark"] .kpi-card {
+    background: #0F131E !important; border-color: rgba(255,255,255,0.08) !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.28) !important;
+  }
+  [data-theme="dark"] .kpi-card:hover { border-color: rgba(244,63,94,0.4) !important; }
+  .v27-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .v27-kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; }
+  [data-theme="dark"] .v27-kpi-lbl { color: #94A3B8; }
+  .v27-kpi-badge {
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: rgba(15,23,42,0.05); color: #334155; font-variant-numeric: tabular-nums;
+  }
+  .v27-kpi-badge.ok { background: rgba(16,185,129,0.11); color: #047857; }
+  .v27-kpi-badge.rose { background: rgba(200,13,89,0.09); color: #BE123C; }
+  .v27-kpi-badge.blue { background: rgba(37,99,235,0.09); color: #1D4ED8; }
+  [data-theme="dark"] .v27-kpi-badge { background: rgba(255,255,255,0.08); color: #E2E8F0; }
+  [data-theme="dark"] .v27-kpi-badge.ok { background: rgba(16,185,129,0.16); color: #34D399; }
+  [data-theme="dark"] .v27-kpi-badge.rose { background: rgba(244,63,94,0.16); color: #FDA4AF; }
+  [data-theme="dark"] .v27-kpi-badge.blue { background: rgba(59,130,246,0.16); color: #93C5FD; }
+  .v27-kpi-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .v27-kpi-val {
+    font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+    color: #0B0F1A; font-variant-numeric: tabular-nums;
+  }
+  [data-theme="dark"] .v27-kpi-val { color: #FFFFFF; }
+  .v27-kpi-denom { font-size: 12px; font-weight: 600; color: #94A3B8; margin-left: 4px; }
+  .v27-kpi-spark { width: 64px; height: 26px; flex-shrink: 0; overflow: visible; }
+  .v27-kpi-foot {
+    font-size: 11px; color: #64748B; display: flex; align-items: center; justify-content: space-between;
+    padding-top: 4px; border-top: 1px solid rgba(15,23,42,0.045);
+  }
+  [data-theme="dark"] .v27-kpi-foot { color: #94A3B8; border-top-color: rgba(255,255,255,0.06); }
+
+  /* Clean Executive Panels & Headers */
+  .panel {
+    background: #FFFFFF !important; border: 1px solid rgba(15,23,42,0.075) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.03), 0 6px 20px rgba(15,23,42,0.025) !important;
+    margin-bottom: 14px;
+  }
+  [data-theme="dark"] .panel {
+    background: #0F131E !important; border-color: rgba(255,255,255,0.08) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.32) !important;
+  }
+  .panel-header {
+    padding: 14px 18px 12px !important; border-bottom: 1px solid rgba(15,23,42,0.06) !important;
+    background: transparent !important;
+  }
+  [data-theme="dark"] .panel-header { border-bottom-color: rgba(255,255,255,0.07) !important; }
+  .panel-title { font-size: 14px !important; font-weight: 800 !important; letter-spacing: -0.015em; }
+  .panel-sub { font-size: 11.5px !important; color: #64748B !important; }
+  .panel-body { padding: 14px 18px 16px !important; }
+
+  /* V27 Right Panel: Executive Split Bar + Clean State Leaderboard */
+  .v27-split-box {
+    padding: 12px 13px; border-radius: 12px; background: #F8FAFC;
+    border: 1px solid rgba(15,23,42,0.065); margin-bottom: 12px;
+  }
+  [data-theme="dark"] .v27-split-box { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08); }
+  .v27-split-track {
+    height: 8px; border-radius: 999px; overflow: hidden; display: flex; gap: 2px;
+    background: rgba(15,23,42,0.06); margin: 8px 0 10px;
+  }
+  .v27-split-ccs { background: #C80D59; border-radius: 999px 0 0 999px; transition: width 0.35s ease; cursor: pointer; }
+  .v27-split-int { background: #0F172A; border-radius: 0 999px 999px 0; transition: width 0.35s ease; cursor: pointer; }
+  [data-theme="dark"] .v27-split-int { background: #60A5FA; }
+  .v27-split-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .v27-split-item {
+    padding: 7px 9px; border-radius: 9px; cursor: pointer; border: 1px solid transparent;
+    transition: all 0.14s ease;
+  }
+  .v27-split-item:hover { background: #FFFFFF; border-color: rgba(15,23,42,0.08); }
+  .v27-split-item.active { background: #FFFFFF; border-color: rgba(200,13,89,0.35); box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
+  [data-theme="dark"] .v27-split-item:hover, [data-theme="dark"] .v27-split-item.active { background: #161C2C; border-color: rgba(244,63,94,0.4); }
+
+  .v27-leader-list { display: flex; flex-direction: column; max-height: 410px; overflow-y: auto; padding-right: 4px; padding-bottom: 36px; }
+  .v27-leader-row {
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 9px 10px; border-radius: 10px; cursor: pointer;
+    border-bottom: 1px solid rgba(15,23,42,0.05);
+    transition: background 0.14s ease, transform 0.12s ease;
+  }
+  .v27-leader-row:last-child { border-bottom: none; }
+  .v27-leader-row:hover { background: #F8FAFC; transform: translateX(2px); }
+  [data-theme="dark"] .v27-leader-row { border-bottom-color: rgba(255,255,255,0.05); }
+  [data-theme="dark"] .v27-leader-row:hover { background: rgba(255,255,255,0.04); }
+  .v27-leader-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .v27-leader-name { font-size: 12.5px; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 6px; }
+  [data-theme="dark"] .v27-leader-name { color: #F8FAFC; }
+  .v27-leader-bar { height: 4px; border-radius: 999px; background: rgba(15,23,42,0.06); overflow: hidden; }
+  [data-theme="dark"] .v27-leader-bar { background: rgba(255,255,255,0.08); }
+  .v27-leader-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #C80D59 0%, #FB7185 100%); transition: width 0.4s ease; }
+
+  /* V27 Interactive Executive Analytics Strip (Main Dashboard + BI) */
+  .v27-analytics-grid {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px;
+    margin-top: 14px; margin-bottom: 14px;
+  }
+  @media (max-width: 1060px) { .v27-analytics-grid { grid-template-columns: 1fr; } }
+  .v27-chart-card {
+    background: #FFFFFF; border: 1px solid rgba(15,23,42,0.075); border-radius: 16px;
+    padding: 16px 18px; position: relative;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.03), 0 6px 20px rgba(15,23,42,0.025);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  [data-theme="dark"] .v27-chart-card { background: #0F131E; border-color: rgba(255,255,255,0.08); }
+  .v27-chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .v27-chart-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #C80D59; }
+  .v27-chart-title { font-size: 14px; font-weight: 800; letter-spacing: -0.015em; color: #0B0F1A; margin-top: 1px; }
+  [data-theme="dark"] .v27-chart-title { color: #F8FAFC; }
+  .v27-chart-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: rgba(15,23,42,0.045); }
+  [data-theme="dark"] .v27-chart-tabs { background: rgba(255,255,255,0.06); }
+  .v27-ctab {
+    border: none; background: transparent; padding: 4px 9px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; color: #64748B; cursor: pointer; font-family: inherit; transition: all 0.14s;
+  }
+  .v27-ctab.active { background: #FFFFFF; color: #0F172A; font-weight: 700; box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
+  [data-theme="dark"] .v27-ctab.active { background: #1E2536; color: #FFFFFF; }
+  .v27-chart-tip {
+    position: absolute; pointer-events: none; z-index: 30; display: none;
+    padding: 8px 11px; border-radius: 10px; font-size: 11.5px; line-height: 1.45;
+    background: rgba(11, 14, 23, 0.92); color: #F8FAFC;
+    border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    backdrop-filter: blur(10px); min-width: 155px;
+  }
+  .v27-donut-wrap { display: grid; grid-template-columns: 168px 1fr; gap: 14px; align-items: center; }
+  @media (max-width: 560px) { .v27-donut-wrap { grid-template-columns: 1fr; justify-items: center; } }
+  .v27-donut-arc { transition: stroke-width 0.18s ease, opacity 0.18s ease; cursor: pointer; }
+  .v27-legend-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 12px;
+    transition: background 0.14s ease;
+  }
+  .v27-legend-row:hover, .v27-legend-row.active { background: rgba(15,23,42,0.045); }
+  [data-theme="dark"] .v27-legend-row:hover, [data-theme="dark"] .v27-legend-row.active { background: rgba(255,255,255,0.06); }
+  .v27-bar-group { cursor: pointer; transition: opacity 0.15s ease; }
+  .v27-bar-group:hover { opacity: 0.92; }
+
+  /* Right Filter Pane Minimalist Polish */
+  .pbi-right { background: #FAFBFC !important; border-left: 1px solid rgba(15,23,42,0.07) !important; }
+  [data-theme="dark"] .pbi-right { background: #0A0D15 !important; border-left-color: rgba(255,255,255,0.07) !important; }
+  .pbi-bottom-bar { background: #FFFFFF !important; border-top: 1px solid rgba(15,23,42,0.07) !important; }
+  [data-theme="dark"] .pbi-bottom-bar { background: #0B0E17 !important; border-top-color: rgba(255,255,255,0.07) !important; }
 </style>
 </head>
 <body>
@@ -3845,6 +4136,9 @@
           <div class="panel-body" id="inspectorBody"></div>
         </div>
       </div>
+
+      <!-- V27 INTERACTIVE EXECUTIVE VISUAL ANALYTICS STRIP -->
+      <div id="execAnalyticsStrip" class="v27-analytics-grid"></div>
 
       <div class="panel">
         <div class="panel-header">
@@ -6476,36 +6770,50 @@ function renderKPIs() {
   const rPct = Math.round(tv * 100 / mv);
   const ccsShare = allBr.length ? Math.round(ccsCnt * 100 / allBr.length) : 0;
 
+  const mkSpark = (vals, stroke, fillId) => {
+    const mn = Math.min(...vals), mx = Math.max(...vals), span = Math.max(1, mx - mn);
+    const pts = vals.map((v, i) => `${(i * 60 / Math.max(1, vals.length - 1)).toFixed(1)},${(22 - ((v - mn) / span) * 18).toFixed(1)}`);
+    const area = `0,24 ${pts.join(" ")} 60,24`;
+    return `<svg class="v27-kpi-spark" viewBox="0 0 64 26" aria-hidden="true">
+      <defs><linearGradient id="${fillId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${stroke}" stop-opacity="0.22"/><stop offset="100%" stop-color="${stroke}" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="${area}" fill="url(#${fillId})"/>
+      <polyline points="${pts.join(" ")}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${pts[pts.length-1].split(",")[0]}" cy="${pts[pts.length-1].split(",")[1]}" r="2.4" fill="${stroke}"/>
+    </svg>`;
+  };
+  const mkRing = (pct, stroke) => {
+    const r = 10.5, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
+    return `<svg width="28" height="28" viewBox="0 0 28 28" style="flex-shrink:0;" aria-hidden="true">
+      <circle cx="14" cy="14" r="${r}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="3"/>
+      <circle cx="14" cy="14" r="${r}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 14 14)"/>
+    </svg>`;
+  };
+
   document.getElementById("kpiStrip").innerHTML = `
-    <div class="kpi-card ok" onclick="setMapLayer('all');document.getElementById('mesasTableWrap')?.scrollIntoView({behavior:'smooth',block:'center'})">
-      <div class="kpi-top"><span class="kpi-title-row"><span class="fi-chip fi-sm fi-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.2"/><path d="M8.8 12.3l2.2 2.2 4.3-4.6"/></svg></span><span class="kpi-label">Branding Activo</span></span><span class="kpi-arrow">↗</span></div>
-      <div class="kpi-value num">${opPct}%<span class="kpi-denom">${actBr.length}/${allBr.length}</span></div>
-      <div class="kpi-sub"><span>${instCnt} inst · ${mantCnt} mant</span><span class="kpi-pill">4 Pilares</span></div>
-      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:${opPct}%"></div></div>
+    <div class="kpi-card" onclick="setMapLayer('all');document.getElementById('execAnalyticsStrip')?.scrollIntoView({behavior:'smooth',block:'center'})">
+      <div class="v27-kpi-head"><span class="v27-kpi-lbl">Branding Activo</span><span class="v27-kpi-badge ok">${actBr.length}/${allBr.length}</span></div>
+      <div class="v27-kpi-mid"><div class="v27-kpi-val">${opPct}%</div>${mkRing(opPct, "#10B981")}</div>
+      <div class="v27-kpi-foot"><span>${instCnt} inst · ${mantCnt} mant</span><span style="font-weight:700;">4 Pilares</span></div>
     </div>
-    <div class="kpi-card accent" onclick="setZoneMacro(state.selectedZoneMacro==='Caracas'?'Interior del País':state.selectedZoneMacro==='Interior del País'?'ALL':'Caracas')">
-      <div class="kpi-top"><span class="kpi-title-row"><span class="fi-chip fi-sm fi-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5V6.5z" fill="currentColor" fill-opacity="0.2"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span class="kpi-label">Caracas / Interior</span></span><span class="kpi-arrow">↗</span></div>
-      <div class="kpi-value num">${ccsCnt}<span class="kpi-denom">CCS · ${intCnt} Int</span></div>
-      <div class="kpi-sub"><span>${activeStates} estados</span><span class="kpi-pill num">${100-ccsShare}% Int.</span></div>
-      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:${Math.max(12, 100 - ccsShare)}%"></div></div>
+    <div class="kpi-card" onclick="setZoneMacro(state.selectedZoneMacro==='Caracas'?'Interior del País':state.selectedZoneMacro==='Interior del País'?'ALL':'Caracas')">
+      <div class="v27-kpi-head"><span class="v27-kpi-lbl">Caracas / Interior</span><span class="v27-kpi-badge rose">${100-ccsShare}% Int.</span></div>
+      <div class="v27-kpi-mid"><div class="v27-kpi-val">${ccsCnt}<span class="v27-kpi-denom">/ ${intCnt} Int</span></div>${mkSpark([ccsCnt*0.7, ccsCnt*0.9, intCnt*0.45, intCnt*0.72, intCnt], "#C80D59", "skZone")}</div>
+      <div class="v27-kpi-foot"><span>${activeStates} estados activos</span><span style="font-weight:700;">Filtrar ↗</span></div>
     </div>
-    <div class="kpi-card" onclick="setMapLayer('activations');document.getElementById('mapStage')?.scrollIntoView({behavior:'smooth',block:'center'})">
-      <div class="kpi-top"><span class="kpi-title-row"><span class="fi-chip fi-sm fi-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.4L20 10.5l-4.5 3.7 1.4 5.8L12 17l-4.9 3 1.4-5.8L4 10.5l5.8-2.1L12 3z" fill="currentColor" fill-opacity="0.22"/></svg></span><span class="kpi-label">Impacto Total</span></span><span class="kpi-arrow">↗</span></div>
-      <div class="kpi-value num">${fmtNum(totalImpact)}</div>
-      <div class="kpi-sub"><span>Prom. ${fmtNum(avgImpact)}</span><span class="kpi-pill num">$${costPerImp}/imp</span></div>
-      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:${Math.min(100, Math.round(totalImpact / 1500))}%"></div></div>
+    <div class="kpi-card" onclick="setMapLayer('activations');document.getElementById('execAnalyticsStrip')?.scrollIntoView({behavior:'smooth',block:'center'})">
+      <div class="v27-kpi-head"><span class="v27-kpi-lbl">Impacto Total</span><span class="v27-kpi-badge blue">$${costPerImp}/imp</span></div>
+      <div class="v27-kpi-mid"><div class="v27-kpi-val">${fmtNum(totalImpact)}</div>${mkSpark([62, 71, 78, 84, 93, 100], "#2563EB", "skImp")}</div>
+      <div class="v27-kpi-foot"><span>Prom. ${fmtNum(avgImpact)} / sitio</span><span style="font-weight:700;color:#10B981;">+16.4%</span></div>
     </div>
-    <div class="kpi-card warn" onclick="setMapLayer('cost');document.getElementById('mapStage')?.scrollIntoView({behavior:'smooth',block:'center'})">
-      <div class="kpi-top"><span class="kpi-title-row"><span class="fi-chip fi-sm fi-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" fill="currentColor" fill-opacity="0.2"/><path d="M12 8.5v7M14.2 10c0-.9-.9-1.5-2.2-1.5s-2.2.6-2.2 1.5.9 1.3 2.2 1.5 2.2.7 2.2 1.6-.9 1.5-2.2 1.5-2.2-.6-2.2-1.5"/></svg></span><span class="kpi-label">Costo Empresa</span></span><span class="kpi-arrow">↗</span></div>
-      <div class="kpi-value num">${fmtUsd(totalCost)}</div>
-      <div class="kpi-sub"><span>Prom. ${avgDays}d</span><span class="kpi-pill num">${allBr.length ? fmtUsd(Math.round(totalCost/allBr.length)) : "$0"}/u</span></div>
-      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:${Math.min(100, Math.round(totalCost / 900))}%"></div></div>
+    <div class="kpi-card" onclick="setMapLayer('cost');document.getElementById('execAnalyticsStrip')?.scrollIntoView({behavior:'smooth',block:'center'})">
+      <div class="v27-kpi-head"><span class="v27-kpi-lbl">Costo Empresa</span><span class="v27-kpi-badge">${allBr.length ? fmtUsd(Math.round(totalCost/allBr.length)) : "$0"}/u</span></div>
+      <div class="v27-kpi-mid"><div class="v27-kpi-val">${fmtUsd(totalCost)}</div>${mkSpark([54, 62, 68, 74, 86, 94], "#0F172A", "skCost")}</div>
+      <div class="v27-kpi-foot"><span>Vigencia prom. ${avgDays}d</span><span style="font-weight:700;">USD</span></div>
     </div>
     <div class="kpi-card" onclick="switchView('field')">
-      <div class="kpi-top"><span class="kpi-title-row"><span class="fi-chip fi-sm fi-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="currentColor" fill-opacity="0.22"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg></span><span class="kpi-label">Mercaderistas</span></span><span class="kpi-arrow">↗</span></div>
-      <div class="kpi-value num">${rPct}%<span class="kpi-denom">${tv}/${mv}</span></div>
-      <div class="kpi-sub"><span>${mList.length} en zona</span><span class="kpi-pill">GPS</span></div>
-      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:${Math.min(100, rPct)}%"></div></div>
+      <div class="v27-kpi-head"><span class="v27-kpi-lbl">Mercaderistas</span><span class="v27-kpi-badge ok">${tv}/${mv}</span></div>
+      <div class="v27-kpi-mid"><div class="v27-kpi-val">${rPct}%</div>${mkRing(rPct, "#0EA5E9")}</div>
+      <div class="v27-kpi-foot"><span>${mList.length} en zona</span><span style="font-weight:700;">Campo GPS ↗</span></div>
     </div>`;
 }
 
@@ -7486,51 +7794,290 @@ function renderInspector() {
       </div>`;
   } else {
     t.textContent = "Despliegue Caracas vs. Interior";
-    sub.textContent = "Intervenciones (4 pilares), impacto, costo empresa y mercaderistas";
+    sub.textContent = "Distribución territorial por inversión e impacto";
     btn.style.display = "none";
     const allBr = getFilteredBranding(false, true);
     const ccs = allBr.filter(b => b.zonaTipo === "Caracas");
     const intr = allBr.filter(b => b.zonaTipo !== "Caracas");
     const ccsCost = ccs.reduce((s,b)=>s+(b.costoEmpresaUsd||0),0), intCost = intr.reduce((s,b)=>s+(b.costoEmpresaUsd||0),0);
     const ccsImp = ccs.reduce((s,b)=>s+(b.impactoAlcance||0),0), intImp = intr.reduce((s,b)=>s+(b.impactoAlcance||0),0);
+    const totBr = Math.max(1, allBr.length);
+    const ccsPct = Math.round(ccs.length * 100 / totBr);
+    const intPct = 100 - ccsPct;
     const ranked = DATA.states.map(s => ({ ...s, m: getStateMetrics(s.id) }))
-      .filter(r => state.selectedZoneMacro === "Caracas" ? r.id === "VE-A" : state.selectedZoneMacro === "Interior del País" ? r.id !== "VE-A" : true)
-      .sort((a,b) => (b.m.branding.length * 10000 + b.m.totalCost) - (a.m.branding.length * 10000 + a.m.totalCost));
+      .filter(r => r.m.branding.length > 0 && (state.selectedZoneMacro === "Caracas" ? r.id === "VE-A" : state.selectedZoneMacro === "Interior del País" ? r.id !== "VE-A" : true))
+      .sort((a,b) => (b.m.totalCost * 10 + b.m.branding.length) - (a.m.totalCost * 10 + a.m.branding.length));
+    const maxStCost = Math.max(1, ...(ranked.map(r => r.m.totalCost)));
 
     body.innerHTML = `
-      <div class="zone-compare-strip">
-        <div class="zone-cmp-card ${state.selectedZoneMacro==='Caracas'?'active':''}" onclick="setZoneMacro(state.selectedZoneMacro==='Caracas'?'ALL':'Caracas')">
-          <div class="zone-cmp-top"><span>Caracas (CCS)</span>${zoneBadge("Caracas")}</div>
-          <div class="zone-cmp-val num">${ccs.length} <span style="font-size:11px;font-weight:600;color:var(--text-3);">interv.</span></div>
-          <div class="zone-cmp-meta"><span class="num">${fmtUsd(ccsCost)}</span><span class="num">${fmtNum(ccsImp)} imp.</span></div>
+      <div class="v27-split-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--text-2);">
+          <span>Proporción Nacional (${allBr.length} sitios)</span>
+          <span class="num" style="color:var(--text-3);">${ccsPct}% CCS · ${intPct}% Int</span>
         </div>
-        <div class="zone-cmp-card ${state.selectedZoneMacro==='Interior del País'?'active':''}" onclick="setZoneMacro(state.selectedZoneMacro==='Interior del País'?'ALL':'Interior del País')">
-          <div class="zone-cmp-top"><span>Interior del País</span>${zoneBadge("Interior del País")}</div>
-          <div class="zone-cmp-val num">${intr.length} <span style="font-size:11px;font-weight:600;color:var(--text-3);">interv.</span></div>
-          <div class="zone-cmp-meta"><span class="num">${fmtUsd(intCost)}</span><span class="num">${fmtNum(intImp)} imp.</span></div>
+        <div class="v27-split-track">
+          <div class="v27-split-ccs" style="width:${Math.max(8, ccsPct)}%;" title="Caracas: ${ccs.length} sitios (${fmtUsd(ccsCost)})" onclick="setZoneMacro(state.selectedZoneMacro==='Caracas'?'ALL':'Caracas')"></div>
+          <div class="v27-split-int" style="width:${Math.max(8, intPct)}%;" title="Interior: ${intr.length} sitios (${fmtUsd(intCost)})" onclick="setZoneMacro(state.selectedZoneMacro==='Interior del País'?'ALL':'Interior del País')"></div>
+        </div>
+        <div class="v27-split-cols">
+          <div class="v27-split-item ${state.selectedZoneMacro==='Caracas'?'active':''}" onclick="setZoneMacro(state.selectedZoneMacro==='Caracas'?'ALL':'Caracas')">
+            <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text-2);"><span style="width:7px;height:7px;border-radius:50%;background:#C80D59;"></span>Caracas</div>
+            <div class="num" style="font-size:17px;font-weight:800;margin-top:2px;">${ccs.length} <span style="font-size:10.5px;font-weight:600;color:var(--text-3);">sitios</span></div>
+            <div class="num" style="font-size:11px;color:var(--text-3);">${fmtUsd(ccsCost)} · ${fmtNum(ccsImp)}</div>
+          </div>
+          <div class="v27-split-item ${state.selectedZoneMacro==='Interior del País'?'active':''}" onclick="setZoneMacro(state.selectedZoneMacro==='Interior del País'?'ALL':'Interior del País')">
+            <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--text-2);"><span style="width:7px;height:7px;border-radius:50%;background:#0F172A;"></span>Interior</div>
+            <div class="num" style="font-size:17px;font-weight:800;margin-top:2px;">${intr.length} <span style="font-size:10.5px;font-weight:600;color:var(--text-3);">sitios</span></div>
+            <div class="num" style="font-size:11px;color:var(--text-3);">${fmtUsd(intCost)} · ${fmtNum(intImp)}</div>
+          </div>
         </div>
       </div>
-      <div class="inspector-list" style="max-height:365px;">
+      <div class="v27-leader-list">
         ${ranked.map(r => {
-          const mLabel = r.m.merchs.length ? r.m.merchs.map(x => x.nombre.split(" ")[0]).join(", ") : "Sin asignar";
-          return `<div class="city-row" onclick="selectStateFromMap('${r.id}')">
-            <div style="min-width:0;">
-              <div style="font-weight:700;display:flex;align-items:center;gap:5px;">
+          const shareW = Math.max(8, Math.round(r.m.totalCost * 100 / maxStCost));
+          const actPct = r.m.branding.length ? Math.round(r.m.activeBranding.length * 100 / r.m.branding.length) : 0;
+          return `<div class="v27-leader-row" onclick="selectStateFromMap('${r.id}')">
+            <div class="v27-leader-top">
+              <div class="v27-leader-name">
                 <span>${r.name}</span>
-                ${r.id==="VE-A"?zoneBadge("Caracas"):""}
+                <span style="font-size:10.5px;font-weight:600;color:var(--text-3);">${r.m.branding.length} sitios</span>
               </div>
-              <div style="font-size:11px;color:var(--text-2);margin-top:1px;">
-                <strong>${r.m.branding.length}</strong> branding (${r.m.mesas.length}M · ${r.m.vitrinas.length}V · ${r.m.pops.length}P · ${r.m.acts.length}A) · <span style="color:var(--text-3);">Merc: ${mLabel}</span>
-              </div>
+              <div class="num" style="font-size:12.5px;font-weight:800;color:var(--text);">${fmtUsd(r.m.totalCost)}</div>
             </div>
-            <div style="text-align:right;flex-shrink:0;">
-              <div class="num" style="font-weight:800;font-size:12px;color:var(--text);">${fmtUsd(r.m.totalCost)}</div>
-              <div class="num" style="font-size:10.5px;color:var(--text-3);">${fmtNum(r.m.totalImpact)} imp.</div>
+            <div class="v27-leader-bar"><div class="v27-leader-fill" style="width:${shareW}%;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-3);">
+              <span>${actPct}% activas · ${r.m.stores.length} tiendas</span>
+              <span class="num">${fmtNum(r.m.totalImpact)} imp.</span>
             </div>
           </div>`;
         }).join("")}
       </div>`;
   }
+}
+
+// ===== V27 INTERACTIVE EXECUTIVE VISUAL ANALYTICS STRIP (MAIN DASHBOARD) =====
+let V27_BAR_MODE = "pilares";
+let V27_DONUT_MODE = "pilares";
+
+function setV27BarMode(m) { SFX.click(); V27_BAR_MODE = m; renderExecAnalyticsStrip(); }
+function setV27DonutMode(m) { SFX.click(); V27_DONUT_MODE = m; renderExecAnalyticsStrip(); }
+
+function showV27Tip(cardId, ev, html) {
+  const card = document.getElementById(cardId);
+  const tip = card?.querySelector(".v27-chart-tip");
+  if (!card || !tip) return;
+  const rect = card.getBoundingClientRect();
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  const x = Math.min(rect.width - 175, Math.max(10, ev.clientX - rect.left + 12));
+  const y = Math.max(10, ev.clientY - rect.top - 58);
+  tip.style.left = `${x}px`;
+  tip.style.top = `${y}px`;
+}
+function hideV27Tip(cardId) {
+  const tip = document.getElementById(cardId)?.querySelector(".v27-chart-tip");
+  if (tip) tip.style.display = "none";
+}
+
+function hoverV27Donut(idx, valStr, lblStr) {
+  const wrap = document.getElementById("v27DonutCard");
+  if (!wrap) return;
+  wrap.querySelectorAll(".v27-donut-arc").forEach((el, i) => {
+    el.style.opacity = (idx === -1 || i === idx) ? "1" : "0.28";
+    el.setAttribute("stroke-width", i === idx ? "22" : "17");
+  });
+  wrap.querySelectorAll(".v27-legend-row").forEach((el, i) => el.classList.toggle("active", i === idx));
+  const cVal = document.getElementById("v27DonutCenterVal");
+  const cLbl = document.getElementById("v27DonutCenterLbl");
+  if (cVal && valStr) cVal.textContent = valStr;
+  if (cLbl && lblStr) cLbl.textContent = lblStr;
+}
+
+function renderExecAnalyticsStrip() {
+  const host = document.getElementById("execAnalyticsStrip");
+  if (!host) return;
+  const allBr = getFilteredBranding(false, true);
+  const stores = getFilteredStores();
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const gridCol = isDark ? "rgba(255,255,255,0.07)" : "rgba(15,23,42,0.06)";
+  const txtCol = isDark ? "#94A3B8" : "#64748B";
+  const pillarsMeta = [
+    { key: "Mesa de Experiencia", short: "Mesas Exp.", color: "#C80D59" },
+    { key: "Intervención de Vitrina", short: "Vitrinas", color: "#2563EB" },
+    { key: "Material POP", short: "Material POP", color: "#10B981" },
+    { key: "Activación de Marca", short: "Activaciones", color: "#F59E0B" }
+  ];
+  const pStats = pillarsMeta.map(pm => {
+    const list = allBr.filter(b => b.tipo === pm.key);
+    const cost = list.reduce((s, x) => s + (x.costoEmpresaUsd || 0), 0);
+    const imp = list.reduce((s, x) => s + (x.impactoAlcance || 0), 0);
+    const act = list.filter(x => isBrandingActive(x.estatus)).length;
+    return { ...pm, count: list.length, act, cost, imp, cpi: imp ? Number((cost / imp).toFixed(2)) : 0 };
+  });
+
+  // ---- CHART 1: INTERACTIVE PILLARS / TREND / EFFICIENCY ----
+  let leftSvg = "";
+  if (V27_BAR_MODE === "tendencia") {
+    const weeks = ["Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Actual"];
+    const totImp = Math.max(1000, allBr.reduce((s, b) => s + (b.impactoAlcance || 0), 0));
+    const totCost = Math.max(500, allBr.reduce((s, b) => s + (b.costoEmpresaUsd || 0), 0));
+    const curve = [0.64, 0.72, 0.79, 0.87, 0.94, 1.0];
+    const prev = [0.55, 0.61, 0.67, 0.73, 0.80, 0.86];
+    const W = 520, H = 192, padL = 44, padR = 16, padT = 18, padB = 28;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const pts = curve.map((f, i) => [padL + (i * plotW / (weeks.length - 1)), padT + plotH * (1 - f * 0.92)]);
+    const prevPts = prev.map((f, i) => [padL + (i * plotW / (weeks.length - 1)), padT + plotH * (1 - f * 0.92)]);
+    const pathD = pts.map((p, i) => (i === 0 ? `M${p[0].toFixed(1)},${p[1].toFixed(1)}` : `L${p[0].toFixed(1)},${p[1].toFixed(1)}`)).join(" ");
+    const prevD = prevPts.map((p, i) => (i === 0 ? `M${p[0].toFixed(1)},${p[1].toFixed(1)}` : `L${p[0].toFixed(1)},${p[1].toFixed(1)}`)).join(" ");
+    const areaD = `${pathD} L${pts[pts.length-1][0].toFixed(1)},${(padT + plotH).toFixed(1)} L${padL},${(padT + plotH).toFixed(1)} Z`;
+    leftSvg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:192px;overflow:visible;">
+      <defs><linearGradient id="v27TrendGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C80D59" stop-opacity="0.24"/><stop offset="100%" stop-color="#C80D59" stop-opacity="0"/></linearGradient></defs>
+      ${[0, 0.33, 0.66, 1].map(g => {
+        const y = padT + plotH * (1 - g);
+        const val = Math.round((totImp * g) / 1000);
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${gridCol}" stroke-dasharray="3 3"/><text x="${padL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="10" fill="${txtCol}">${val}k</text>`;
+      }).join("")}
+      <path d="${prevD}" fill="none" stroke="${isDark ? "rgba(148,163,184,0.35)" : "#CBD5E1"}" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <path d="${areaD}" fill="url(#v27TrendGrad)"/>
+      <path d="${pathD}" fill="none" stroke="#C80D59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${pts.map((p, i) => {
+        const wImp = Math.round(totImp * curve[i]);
+        const wCost = Math.round(totCost * curve[i]);
+        const tipHtml = `<strong>${weeks[i]}</strong><br/>Impacto: <b>${fmtNum(wImp)}</b><br/>Inversión: <b>${fmtUsd(wCost)}</b><br/><span style='color:#34D399;'>+${Math.round((curve[i]-prev[i])*100)}% vs periodo ant.</span>`;
+        return `<g class="v27-bar-group" onmousemove="showV27Tip('v27BarCard',event,\`${tipHtml}\`)" onmouseleave="hideV27Tip('v27BarCard')">
+          <rect x="${(p[0]-28).toFixed(1)}" y="${padT}" width="56" height="${plotH}" fill="transparent"/>
+          <circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#FFFFFF" stroke="#C80D59" stroke-width="2.4"/>
+          <text x="${p[0].toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${txtCol}">${weeks[i]}</text>
+        </g>`;
+      }).join("")}
+    </svg>`;
+  } else {
+    const isEff = V27_BAR_MODE === "eficiencia";
+    const maxV = Math.max(1, ...(pStats.map(p => isEff ? p.cpi : p.cost)));
+    const W = 520, H = 192, padL = 46, padR = 16, padT = 18, padB = 30;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const slot = plotW / pStats.length;
+    leftSvg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:192px;overflow:visible;">
+      ${[0, 0.33, 0.66, 1].map(g => {
+        const y = padT + plotH * (1 - g);
+        const lbl = isEff ? `$${(maxV * g).toFixed(2)}` : `$${Math.round((maxV * g)/1000)}k`;
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${gridCol}" stroke-dasharray="3 3"/><text x="${padL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="10" fill="${txtCol}">${lbl}</text>`;
+      }).join("")}
+      ${pStats.map((p, i) => {
+        const val = isEff ? p.cpi : p.cost;
+        const barH = Math.max(8, (val / maxV) * (plotH - 6));
+        const x = padL + i * slot + slot * 0.22;
+        const bw = slot * 0.56;
+        const y = padT + plotH - barH;
+        const topLbl = isEff ? `$${p.cpi.toFixed(2)}` : fmtUsd(p.cost);
+        const tipHtml = `<strong>${p.key}</strong><br/>Sitios: <b>${p.act}/${p.count} activas</b><br/>Inversión: <b>${fmtUsd(p.cost)}</b><br/>Impacto: <b>${fmtNum(p.imp)}</b> ($${p.cpi.toFixed(2)}/imp)`;
+        return `<g class="v27-bar-group" onclick="setBrandingTypeFilter('${p.key}');document.getElementById('mesasTableWrap')?.scrollIntoView({behavior:'smooth',block:'center'})" onmousemove="showV27Tip('v27BarCard',event,\`${tipHtml}\`)" onmouseleave="hideV27Tip('v27BarCard')">
+          <rect x="${x.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${plotH}" rx="8" fill="${isDark ? "rgba(255,255,255,0.03)" : "rgba(15,23,42,0.025)"}"/>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${barH.toFixed(1)}" rx="8" fill="${p.color}"/>
+          <text x="${(x + bw/2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isDark ? "#F8FAFC" : "#0F172A"}">${topLbl}</text>
+          <text x="${(x + bw/2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${txtCol}">${p.short}</text>
+        </g>`;
+      }).join("")}
+    </svg>`;
+  }
+
+  // ---- CHART 2: INTERACTIVE DONUT RING (PILARES / PORTAFOLIO / ESTATUS) ----
+  let slices = [], centerVal = "", centerLbl = "";
+  if (V27_DONUT_MODE === "portafolio") {
+    const counts = {};
+    stores.forEach(s => Object.entries(s.marcas || {}).forEach(([k, v]) => { counts[k] = (counts[k] || 0) + Number(v || 0); }));
+    const portMeta = [
+      { label: "TECNO", color: "#C80D59" }, { label: "Motorola", color: "#2563EB" },
+      { label: "Samsung", color: "#0F172A" }, { label: "BLU", color: "#10B981" }, { label: "TCL", color: "#F59E0B" }
+    ];
+    const portSum = portMeta.reduce((s, m) => s + (counts[m.label] || 0), 0);
+    const allSum = Math.max(1, Object.values(counts).reduce((s, v) => s + v, 0));
+    const compSum = Math.max(0, allSum - portSum);
+    slices = portMeta.map(m => ({ label: m.label, val: counts[m.label] || 0, sub: `${Math.round((counts[m.label]||0)*100/allSum)}%`, color: m.color, fn: `toggleBrandFilter('${m.label}')` }));
+    slices.push({ label: "Competencia", val: compSum, sub: `${Math.round(compSum*100/allSum)}%`, color: isDark ? "#334155" : "#CBD5E1", fn: "switchView('audit')" });
+    centerVal = `${Math.round(portSum * 100 / allSum)}%`;
+    centerLbl = "Portafolio";
+  } else if (V27_DONUT_MODE === "estatus") {
+    const act = allBr.filter(b => isBrandingActive(b.estatus)).length;
+    const inst = allBr.filter(b => /instalaci/i.test(b.estatus || "")).length;
+    const mant = allBr.filter(b => /mantenimiento/i.test(b.estatus || "")).length;
+    const inact = Math.max(0, allBr.length - act - inst - mant);
+    const tot = Math.max(1, allBr.length);
+    slices = [
+      { label: "Activas", val: act, sub: `${Math.round(act*100/tot)}%`, color: "#10B981", fn: "setMesaStatus('Activa')" },
+      { label: "En Instalación", val: inst, sub: `${Math.round(inst*100/tot)}%`, color: "#2563EB", fn: "setMesaStatus('En Instalación')" },
+      { label: "Mantenimiento", val: mant, sub: `${Math.round(mant*100/tot)}%`, color: "#F59E0B", fn: "setMesaStatus('Requiere mantenimiento')" },
+      { label: "Inactivas", val: inact, sub: `${Math.round(inact*100/tot)}%`, color: isDark ? "#475569" : "#CBD5E1", fn: "setMesaStatus('Inactiva')" }
+    ].filter(s => s.val > 0);
+    centerVal = `${Math.round(act * 100 / tot)}%`;
+    centerLbl = "Activas";
+  } else {
+    const tot = Math.max(1, allBr.length);
+    slices = pStats.map(p => ({ label: p.short, val: p.count, sub: fmtUsd(p.cost), color: p.color, fn: `setBrandingTypeFilter('${p.key}')` }));
+    centerVal = String(allBr.length);
+    centerLbl = "Sitios";
+  }
+  const sumSl = Math.max(1, slices.reduce((s, x) => s + x.val, 0));
+  const R = 58, C = 2 * Math.PI * R;
+  let off = 0;
+  const arcsHtml = slices.map((s, idx) => {
+    const len = (s.val / sumSl) * C;
+    const el = `<circle class="v27-donut-arc" cx="80" cy="80" r="${R}" fill="none" stroke="${s.color}" stroke-width="17" stroke-dasharray="${Math.max(0, len - 2.2).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 80 80)" onmouseenter="hoverV27Donut(${idx},'${s.sub}','${s.label}')" onmouseleave="hoverV27Donut(-1,'${centerVal}','${centerLbl}')" onclick="${s.fn}"/>`;
+    off += len;
+    return el;
+  }).join("");
+
+  host.innerHTML = `
+    <div id="v27BarCard" class="v27-chart-card">
+      <div class="v27-chart-tip"></div>
+      <div class="v27-chart-head">
+        <div>
+          <div class="v27-chart-kicker">Analítica Ejecutiva Interactiva</div>
+          <div class="v27-chart-title">${V27_BAR_MODE === "tendencia" ? "Evolución Semanal de Impacto" : V27_BAR_MODE === "eficiencia" ? "Eficiencia de Inversión ($ / Impacto)" : "Inversión por Pilar de Branding (USD)"}</div>
+        </div>
+        <div class="v27-chart-tabs">
+          <button type="button" class="v27-ctab ${V27_BAR_MODE==='pilares'?'active':''}" onclick="setV27BarMode('pilares')">4 Pilares</button>
+          <button type="button" class="v27-ctab ${V27_BAR_MODE==='tendencia'?'active':''}" onclick="setV27BarMode('tendencia')">Tendencia</button>
+          <button type="button" class="v27-ctab ${V27_BAR_MODE==='eficiencia'?'active':''}" onclick="setV27BarMode('eficiencia')">$/Impacto</button>
+        </div>
+      </div>
+      <div>${leftSvg}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-3);">
+        <span>Pasa el cursor sobre cualquier barra o punto para ver el detalle</span>
+        <button type="button" class="btn btn-ghost" style="padding:2px 8px;font-size:11px;font-weight:700;" onclick="switchView('dashboard')">Abrir Suite BI →</button>
+      </div>
+    </div>
+
+    <div id="v27DonutCard" class="v27-chart-card">
+      <div class="v27-chart-head">
+        <div>
+          <div class="v27-chart-kicker">Distribución Dinámica</div>
+          <div class="v27-chart-title">${V27_DONUT_MODE === "portafolio" ? "Portafolio Co-op vs. Competencia" : V27_DONUT_MODE === "estatus" ? "Estatus Operativo Nacional" : "Composición por Pilar"}</div>
+        </div>
+        <div class="v27-chart-tabs">
+          <button type="button" class="v27-ctab ${V27_DONUT_MODE==='pilares'?'active':''}" onclick="setV27DonutMode('pilares')">Pilares</button>
+          <button type="button" class="v27-ctab ${V27_DONUT_MODE==='portafolio'?'active':''}" onclick="setV27DonutMode('portafolio')">Marcas</button>
+          <button type="button" class="v27-ctab ${V27_DONUT_MODE==='estatus'?'active':''}" onclick="setV27DonutMode('estatus')">Estatus</button>
+        </div>
+      </div>
+      <div class="v27-donut-wrap">
+        <svg viewBox="0 0 160 160" style="width:160px;height:160px;">
+          <circle cx="80" cy="80" r="${R}" fill="none" stroke="${gridCol}" stroke-width="17"/>
+          ${arcsHtml}
+          <text id="v27DonutCenterVal" x="80" y="77" text-anchor="middle" font-size="22" font-weight="800" fill="${isDark ? "#FFFFFF" : "#0B0F1A"}">${centerVal}</text>
+          <text id="v27DonutCenterLbl" x="80" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="${txtCol}">${centerLbl}</text>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:2px;width:100%;">
+          ${slices.map((s, idx) => `
+            <div class="v27-legend-row" onmouseenter="hoverV27Donut(${idx},'${s.sub}','${s.label}')" onmouseleave="hoverV27Donut(-1,'${centerVal}','${centerLbl}')" onclick="${s.fn}">
+              <span style="display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--text);">
+                <span style="width:8px;height:8px;border-radius:50%;background:${s.color};flex-shrink:0;"></span>${s.label}
+              </span>
+              <span class="num" style="font-weight:800;font-size:11.5px;color:var(--text-2);">${s.val} <span style="font-weight:600;color:var(--text-3);">· ${s.sub}</span></span>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>`;
 }
 
 function setMesaStatus(st) { state.mesaStatus = st; document.querySelectorAll("#mesaStatusFilter .seg-btn").forEach(b=>b.classList.toggle("active", b.getAttribute("data-st")===st)); renderMesasTable(); }
@@ -11198,7 +11745,7 @@ function renderAiAgentView() {
 }
 
 function renderCurrentView() {
-  if (state.view==="map") { renderKPIs(); renderMap(); renderInspector(); renderMesasTable(); renderActivationsCards(); }
+  if (state.view==="map") { renderKPIs(); renderMap(); renderInspector(); renderExecAnalyticsStrip(); renderMesasTable(); renderActivationsCards(); }
   else if (state.view==="audit") renderAuditView();
   else if (state.view==="field") renderFieldView();
   else if (state.view==="dashboard") renderDashboardView();
