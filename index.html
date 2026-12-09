@@ -11095,7 +11095,7 @@ function auraDownloadExcel(scope) {
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
-  SFX.ok();
+  SFX.success();
   showToast(`Excel multi-hoja descargado: TECNOTROPOLIS_Informe_${ctx.slug}_${ctx.today}.xls`);
 }
 
@@ -11187,7 +11187,7 @@ function auraPrintHtmlDoc(title, bodyHtml, landscape) {
   if (!w) { showToast("Permite ventanas emergentes o descarga el archivo HTML para imprimir en PDF."); return; }
   w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${title}</title>
     <style>@page{size:${landscape ? "landscape" : "A4"};margin:${landscape ? "0" : "10mm"};}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Inter,-apple-system,Segoe UI,sans-serif;}.print-slide{page-break-after:always;width:100vw;height:100vh;box-sizing:border-box;}</style>
-    </head><body>${bodyHtml}<script>setTimeout(()=>{window.print();},320);</script></body></html>`);
+    </head><body>${bodyHtml}<script>setTimeout(()=>{window.print();},320);<\/script></body></html>`);
   w.document.close();
 }
 
@@ -11202,7 +11202,7 @@ function auraDownloadHtmlFile(filename, title, bodyHtml, extraCss) {
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
-  SFX.ok();
+  SFX.success();
   showToast(`Archivo descargado: ${filename}`);
 }
 
@@ -11384,7 +11384,7 @@ function auraDownloadDeckHtml() {
   if (!AURA_DECK_CACHE) return;
   const { ctx, slides } = AURA_DECK_CACHE;
   const css = `body{background:#0B0E17;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:18px;box-sizing:border-box;}.stage{width:min(1080px,96vw);aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.55);}.aura-slide{display:none;width:100%;height:100%;padding:34px 42px;box-sizing:border-box;flex-direction:column;justify-content:space-between;}.aura-slide.active{display:flex;}.aura-slide.dark{background:radial-gradient(circle at 86% 18%,rgba(200,13,89,0.32),transparent 46%),linear-gradient(135deg,#090C14 0%,#131826 100%);color:#F8FAFC;}.aura-slide.light{background:linear-gradient(180deg,#FFFFFF 0%,#F7F8FB 100%);color:#0B0F1A;}.aura-slide-top{display:flex;justify-content:space-between;align-items:center;}.aura-slide-kicker{font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#C80D59;}.aura-slide-h1{font-size:34px;font-weight:900;margin:8px 0;}.aura-slide-h2{font-size:21px;font-weight:800;margin:4px 0;}.aura-slide-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}.aura-slide-kpi{padding:15px;border-radius:12px;border:1px solid #E2E8F0;background:#FFFFFF;}.aura-slide-foot{display:flex;justify-content:space-between;font-size:11px;opacity:0.7;padding-top:10px;border-top:1px solid rgba(148,163,184,0.25);}.nav{margin-top:16px;display:flex;gap:12px;align-items:center;color:#E2E8F0;font-size:13px;}.nav button{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:#181E30;color:#fff;font-weight:700;cursor:pointer;}`;
-  const body = `<div class="stage">${slides.join("")}</div><div class="nav"><button onclick="go(-1)">← Anterior</button><span id="cnt">1 / ${slides.length}</span><button onclick="go(1)">Siguiente →</button></div><script>let i=0;const sl=document.querySelectorAll('.aura-slide');function go(d){i=(i+d+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('active',k===i));document.getElementById('cnt').textContent=(i+1)+' / '+sl.length;}document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});</script>`;
+  const body = `<div class="stage">${slides.join("")}</div><div class="nav"><button onclick="go(-1)">← Anterior</button><span id="cnt">1 / ${slides.length}</span><button onclick="go(1)">Siguiente →</button></div><script>let i=0;const sl=document.querySelectorAll('.aura-slide');function go(d){i=(i+d+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('active',k===i));document.getElementById('cnt').textContent=(i+1)+' / '+sl.length;}document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});<\/script>`;
   auraDownloadHtmlFile(`TECNOTROPOLIS_Presentacion_${ctx.slug}_${ctx.today}.html`, `TECNOTROPOLIS · ${ctx.scopeLabel}`, body, css);
 }
 
